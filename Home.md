@@ -150,7 +150,7 @@ Output: _Hi!_
 
 Loop statement starts with `lol`, then it takes a substatement as condition. Then until finding a `z` that is not part of any statement or coming at the end of the file, it takes all statements as body statement. On execution, as long as condition substatement returns the value `"1"`, it keeps executing the body statements.
 
-Example: `ozozlooloozz` puts `"0"` to `block 0`. `lol` tells next statement will be a loop statement, `lz` means conditional statement will be an operation statement, `lll` tells operation will be `is smaller`, `llz` first parameter of the operation will be a variable, `oz` tells parameter will point to `block 0`, `loo` tells second parameter of the operation will be a value, `lolllz` means the first character will be `"7"`, `z` means value ends here, `lozozllzoz` will print the value at `block 0`, `lozozloolllzz` will print a new line, `ozozlzozllzozloololzz` will add `"1"` to value at `block 0`, `z` tells this is the end of the loop.
+Example: `ozozlooloozz` puts `"0"` to `block 0`. `lol` tells next statement will be a loop statement, `lz` means conditional statement will be an operation statement, `lll` tells operation will be `is smaller`, `llz` means first parameter of the operation will be a variable, `oz` tells parameter will point to `block 0`, `loo` tells second parameter of the operation will be a value, `lolllz` means the first character will be `"7"`, `z` means value ends here, `lozozllzoz` will print the value at `block 0`, `lozozloolllzz` will print a new line, `ozozlzozllzozloololzz` will add `"1"` to value at `block 0`, `z` tells this is the end of the loop.
 
 Sample program that prints numbers from 0 to 6.
 
