@@ -15,15 +15,15 @@ A statement starts with the number of the statement type in the base-2 numeral s
 
 After specifying the statement, rest of the statement is written according to specification of each type. After finishing a statement, next statement can be written right away without using any statement end indicator i.e. `;` or `\n` like in other languages.
 
-If given statement type number does not match to any of the types i.e. `lll`, interpreter divides the given number with amount of statement types and uses remainder as the statement type number. Therefore `lll` means operator statement.
+If given statement type number does not match to any of the types i.e. `lll`, an empty value statement is created.
 
 ## Let Statement
 
-Let statements starts with `ooo` or `oz`. Then it takes the block number and any other statement. During the execution, the second statement gets executed and result of it is written to given block number. Then let statement returns the result if it is also substatement of another statement.
+Let statement starts with `ooo` or `oz`. Then it takes the block number and any other statement. During the execution, the second statement gets executed and result of it is written to given block number. Then let statement returns the result if it is also substatement of another statement.
 
 Block number is a 8 digit number in base-2 numeral system i.e. `ooloolol`. As in statement type number, it can be shortened with a `z` i.e. `lolz`.
 
-Example: `oz` tells this is let statement, `oz` tells the target block is `0`, `loololzz` tells the value of the block will be `"1"` (this value statement will be examined in later parts).
+Example: `oz` tells this is a let statement, `oz` tells the target block is `0`, `loololzz` tells the value of the block will be `"1"` (this value statement will be examined in later parts).
 
 Sample program that assigns `"1"` to `block 0`, then prints the value at `block 0`:
 
@@ -33,7 +33,7 @@ Output: _1_
 
 ## Operator Statement
 
-Operator statements starts with `ool` or `lz`. Then it takes a 3 digit operation type number (as in statement types, `z` can be used to shorten the number), and two other statements of any kind. During the execution, first the two substatements are executed, then the result of operation is calculated, then operator statement returns the result.
+Operator statement starts with `ool` or `lz`. Then it takes a 3 digit operation type number (as in statement types, `z` can be used to shorten the number), and two other statements of any kind. During the execution, first the two substatements are executed, then the result of the operation is calculated, then operator statement returns the result.
 
 Operation Numbers:
 
@@ -46,9 +46,9 @@ Operation Numbers:
 6. IsGreater
 7. IsSmaller
 
-`IsEqual` operation returns `"1"` if two substatements return the same value. Rest of the operations tries to finds integer values of them. If any of the them does not have an integer value, operation returns an empty value, else it returns the result of the calculation. `IsEqual`, `IsGreater` and `IsSmaller` either returns `"0"` or `"1"`.
+`IsEqual` operation returns `"1"` if two substatements return the same value, else it returns `"0"`. Rest of the operations try to find integer values of them. If any of the them does not have an integer value, operation returns an empty value, else it returns the result of the calculation. `IsEqual`, `IsGreater` and `IsSmaller` either returns `"0"` or `"1"`.
 
-Example: `lz` tells this a operator statement, `oz` tells the operation will be summation, `loololzz` statement returns the value "1", `loolollzz` statement returns the value "3".
+Example: `lz` tells this a operator statement, `oz` tells the operation will be summation, `loololzz` statement returns the value `"1"`, `loolollzz` statement returns the value `"3"`.
 
 Sample program that finds the summation of `"1"` and `"3"`, then prints it:
 
@@ -58,11 +58,11 @@ Output: _4_
 
 ## Function Statement
 
-Function statements starts with `loz` or `olo`. Then it takes a 2-digit binary number as function type. If the given function requires a parameter, next it looks for any type of statement. There are 3 built-in functions. LOLZ does not allow to declare any other functions.
+Function statement starts with `loz` or `olo`. Then it takes a 2-digit binary number as function type. If the given function requires a parameter, next it looks for any type of statement. There are 3 built-in functions. LOLZ does not allow to declare any other functions.
 
 0. **print**: _requires parameter / returns an empty value_
 1. **scan string**: _does not require a parameter / returns the scanned value_
-2. **scan integer**: _does not require a parameter / returns the scanned value which guaranteed to has an integer value_
+2. **scan integer**: _does not require a parameter / returns the scanned value which guaranteed to has an integer meaning_
 
 Example: `loz` tells this is a function statement, `oz` tells the function is `print`, `looozlllzlzloozlzlollzlzlollzlzlllozllozlzlollolzlllozlzlooollzlollzlzllzlllolz` statement returns the value "Hello world!"
 
@@ -84,7 +84,7 @@ Output: _Hi Cevat_
 
 ## Variable Statement
 
-Variable statements starts with `llz` or `oll`. Then it takes a 8-digit binary number as target block number. On execution, it returns the value at the given block.
+Variable statement starts with `llz` or `oll`. Then it takes a 8-digit binary number as target block number. On execution, it returns the value at the given block.
 
 Example: `llz` tells this is a variable statement, `lolz` tells the target is `block 5`.
 
@@ -148,7 +148,7 @@ Output: _Hi!_
 
 ## Loop Statement
 
-Loop statement starts with `lol`, then it takes a substatement as condition. Then until finding a `z` that is not part of any statement or coming at the end of the file, it takes all statements as body statement. On execution, as long as condition substatement returns the value `"1"`, it keeps executing the body statements.
+Loop statement starts with `lol`, then it takes a substatement as condition. Then until finding a `z` that is not part of any statement or upon coming at the end of the code, it takes all statements as body statement. On execution, as long as condition substatement returns the value `"1"`, it keeps executing the body statements.
 
 Example: `ozozlooloozz` puts `"0"` to `block 0`. `lol` tells next statement will be a loop statement, `lz` means conditional statement will be an operation statement, `lll` tells operation will be `is smaller`, `llz` means first parameter of the operation will be a variable, `oz` tells parameter will point to `block 0`, `loo` tells second parameter of the operation will be a value, `lolllz` means the first character will be `"7"`, `z` means value ends here, `lozozllzoz` will print the value at `block 0`, `lozozloolllzz` will print a new line, `ozozlzozllzozloololzz` will add `"1"` to value at `block 0`, `z` tells this is the end of the loop.
 
