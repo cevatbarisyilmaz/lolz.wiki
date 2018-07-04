@@ -39,7 +39,7 @@ Operation Numbers:
 
 0. Summation
 1. Subtraction
-2. Multiplaction
+2. Multiplication
 3. Division
 4. Power
 5. IsEqual
